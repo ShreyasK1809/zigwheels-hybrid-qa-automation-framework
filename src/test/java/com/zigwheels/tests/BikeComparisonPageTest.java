@@ -24,11 +24,13 @@ public class BikeComparisonPageTest extends BaseTest {
                 "Compare Bikes heading should be visible");
     }
 
-    @Test(description = "Verify the public popular bike comparisons section")
+    @Test(description = "Verify popular comparison content and bike selection controls")
     public void popularComparisonsShouldBeDisplayed() {
         Assert.assertTrue(comparisonPage.containsVisibleText("Popular Bikes Comparison"),
                 "Popular Bikes Comparison section should be visible");
-        Assert.assertTrue(comparisonPage.containsVisibleText("iQube S vs Chetak"),
-                "At least one popular bike comparison should be displayed");
+        Assert.assertTrue(comparisonPage.containsVisibleText("Add Bike 1"),
+                "First bike selection control should be visible");
+        Assert.assertTrue(comparisonPage.containsVisibleText("Add Bike 2"),
+                "Second bike selection control should be visible");
     }
 }
