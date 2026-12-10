@@ -4,7 +4,7 @@
 
 A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-> **Latest verified suite:** 6 tests passed, 0 failed and 0 skipped in GitHub Actions run 23. Automatic screenshot capture has since been added and awaits validation in the next CI run. See [execution status](docs/EXECUTION-STATUS.md).
+> **Latest verified suite:** 6 tests passed, 0 failed and 0 skipped in GitHub Actions run 23. Screenshot capture and two Bike Comparison scenarios have since been added and await validation in the next CI run. See [execution status](docs/EXECUTION-STATUS.md).
 
 ## Technology stack
 - Java 21
@@ -21,12 +21,13 @@ src/
   main/java/com/zigwheels/
     config/       Framework configuration
     driver/       Thread-local WebDriver factory
-    pages/        Home and New Bikes page objects
+    pages/        Home, New Bikes and Bike Comparison page objects
   test/java/com/zigwheels/tests/
     BaseTest.java
     HomePageSmokeTest.java
     NavigationSmokeTest.java
     NewBikesListingTest.java
+    BikeComparisonPageTest.java
 docs/
   RECONNAISSANCE.md
   TEST-PLAN.md
@@ -47,6 +48,7 @@ testng.xml
 - Popular bikes content and model link presence.
 - Browse-by-budget and browse-by-displacement sections.
 - Quick Research, Compare Bikes and EMI Calculator content.
+- Bike Comparison page reachability and its public comparison examples (new checks awaiting CI validation).
 
 ## Prerequisites
 - JDK 21
@@ -71,13 +73,13 @@ Override the site URL or wait timeout:
 mvn clean test -DbaseUrl=https://www.zigwheels.com/ -Dtimeout=20
 ```
 
-TestNG/Surefire reports are generated under `target/surefire-reports/`. Test screenshots are written to `target/screenshots/` after every test method. GitHub Actions publishes both folders in the `test-evidence` artifact.
+TestNG/Surefire reports are generated under target/surefire-reports/. Test screenshots are written to target/screenshots/ after every test method. GitHub Actions publishes both folders in the test-evidence artifact.
 
 ## VS Code
 1. Install JDK 21 and Maven.
 2. Open this repository folder in VS Code.
 3. Install the recommended extensions when prompted.
-4. Use Terminal → Run Task → **Maven: clean test**, or run `mvn clean test` in the integrated terminal.
+4. Use Terminal → Run Task → Maven: clean test, or run mvn clean test in the integrated terminal.
 
 ## Test scope and responsible use
 The tests are deliberately limited to low-volume, read-only public website checks. Do not bypass CAPTCHA, authentication, anti-bot controls, consent choices or rate limits. Do not run performance tests, access production databases, or probe private APIs without explicit authorization. If the site blocks automation, stop and record the case as BLOCKED.
@@ -102,7 +104,7 @@ See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [T
 - [x] GitHub Actions workflow and VS Code settings
 - [x] Automatic screenshot capture implementation (awaiting CI evidence)
 - [ ] Validate screenshot artifacts and inspect representative captures
-- [ ] Add bike comparison landing-page tests
+- [ ] Validate Bike Comparison scenarios in CI
 - [ ] Add Excel-driven test data, logging and HTML reporting
 - [ ] Expand coverage to stable search/filter interactions
 
