@@ -7,6 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: zigwheels-ui-automation-${{ github.ref }}
   cancel-in-progress: true
@@ -36,3 +39,27 @@ jobs:
             target/extent-report/
             target/logs/
           if-no-files-found: warn
+      - name: Publish browser screenshots to repository
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d target/screenshots ] || ! compgen -G "target/screenshots/*.png" > /dev/null; then
+            echo "No browser screenshots were generated; skipping repository publication."
+            exit 0
+          fi
+
+          mkdir -p docs/screenshots
+          find docs/screenshots -maxdepth 1 -type f -name '*.png' -delete
+          cp target/screenshots/*.png docs/screenshots/
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/screenshots/*.png
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh automated browser screenshots [skip ci]"
+            git push
+          else
+            echo "Screenshots are unchanged."
+          fi
