@@ -1,0 +1,11 @@
+target/
+test-output/
+reports/
+logs/
+screenshots/
+*.log
+.idea/
+.vscode/.classpath
+.vscode/.project
+.vscode/.settings/
+.DS_Store
