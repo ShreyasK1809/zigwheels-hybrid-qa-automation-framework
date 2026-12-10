@@ -1,27 +1,35 @@
 # Execution Status
 
-## Verified CI execution
-**Workflow run 17:** [View run](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/runs/48631722640)
+## Verified CI execution — run 23
+[View GitHub Actions run 23](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/runs/48632479030)
 
-The archived TestNG report for run 17 records:
-- Tests run: 2
-- Passed: 2
+The archived TestNG report records:
+- Tests run: 6
+- Passed: 6
 - Failed: 0
 - Skipped: 0
-- Reported test-set elapsed time: approximately 21.65 seconds
+- Reported test-set elapsed time: 38.10 seconds
 
-Executed cases:
-- ZW-UI-001 — home page title and visible body: PASS
-- ZW-UI-002 — at least one visible labelled navigation link: PASS
+| Test case | Scenario | Result |
+|---|---|---|
+| ZW-UI-001 | Home page title and visible body | PASS |
+| ZW-UI-002 | At least one visible labelled navigation link | PASS |
+| ZW-BIKE-001 | New Bikes listing URL and title | PASS |
+| ZW-BIKE-002 | Popular Bikes content and model link | PASS |
+| ZW-BIKE-003 | Browse-by-budget and displacement sections | PASS |
+| ZW-BIKE-004 | Quick Research, Compare Bikes and EMI Calculator | PASS |
 
-## New coverage pending
-The New Bikes listing page object and four test methods have been committed. Their first CI run has been triggered, but the resulting run/report has not yet been inspected. These cases remain NOT TESTED until evidence is reviewed.
+## Screenshot evidence
+Automatic screenshot capture has now been added to BaseTest. The next CI run should publish PNG screenshots alongside the TestNG reports in the test-evidence artifact. This screenshot enhancement has not yet been validated by a completed CI run.
 
+## Current validation matrix
 | Area | Status | Evidence |
 |---|---|---|
-| Java 21 Maven build | PASS | GitHub Actions run 17 |
-| Home page smoke scenarios | PASS (2/2) | Archived TestNG report from run 17 |
-| New Bikes listing scenarios | NOT TESTED | Awaiting CI report |
-| Browser screenshots | NOT TESTED | No screenshots archived yet |
+| Java 21 Maven build | PASS | CI run 23 |
+| Home page smoke scenarios | PASS (2/2) | TestNG report, CI run 23 |
+| New Bikes listing scenarios | PASS (4/4) | TestNG report, CI run 23 |
+| Combined suite | PASS (6/6) | TestNG report, CI run 23 |
+| Screenshot artifact generation | NOT TESTED | Pending next CI run |
+| Local VS Code execution on user's machine | NOT TESTED | No direct access to local desktop |
 
-Use PASS, FAIL, BLOCKED or NOT TESTED consistently with the definitions in TEST-PLAN.md. A successful build alone does not prove every uninspected scenario passed.
+Use PASS, FAIL, BLOCKED or NOT TESTED consistently with TEST-PLAN.md. A successful build alone does not prove uninspected scenarios passed.
