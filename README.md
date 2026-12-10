@@ -4,7 +4,7 @@
 
 A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-> **Verified evidence:** The six-test home/New Bikes suite passed in CI run 23. CI run 28 also passed all six tests and archived six genuine browser screenshots. A later Bike Comparison expansion exposed one brittle assertion against a dynamic model name; that test has been corrected and the full eight-test rerun is pending. See [execution status](docs/EXECUTION-STATUS.md).
+> **Latest verified suite:** 8 tests passed, 0 failed and 0 skipped in GitHub Actions run 46. The run also generated eight genuine browser screenshots. Minor source cleanup and WebDriver timeout changes committed afterwards are awaiting a fresh CI rerun. See [execution status](docs/EXECUTION-STATUS.md).
 
 ## Technology stack
 - Java 21
@@ -91,7 +91,6 @@ Only automate features confirmed to exist on the live site. Locators may require
 |---|---|
 | PASS | Executed and assertions passed |
 | FAIL | Executed and an assertion failed |
-| FIXED; awaiting rerun | Code was changed after a recorded failure; not yet validated |
 | BLOCKED | An external or environment restriction prevented execution |
 | NOT TESTED | Not executed |
 
@@ -100,11 +99,11 @@ See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [T
 ## Roadmap
 - [x] Java 21 Maven project and TestNG suite
 - [x] WebDriver factory, configuration and Page Object Model foundation
-- [x] Home page and New Bikes listing smoke checks (6/6 pass)
-- [x] Screenshot capture and CI evidence artifacts (6 images verified)
+- [x] Home page, New Bikes and Bike Comparison tests (8/8 pass)
+- [x] Screenshot capture and CI evidence artifacts (8 images verified)
 - [x] Public site reconnaissance and test documentation
-- [x] Bike Comparison page object and tests added
-- [ ] Verify corrected eight-test suite in CI
+- [x] GitHub Actions workflow and VS Code settings
+- [ ] Confirm post-cleanup WebDriver timeout changes in CI
 - [ ] Add Excel-driven test data, logging and HTML reporting
 - [ ] Expand coverage to stable search/filter interactions
 
