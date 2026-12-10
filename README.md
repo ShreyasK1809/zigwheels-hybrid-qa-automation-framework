@@ -4,7 +4,7 @@
 
 A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-> **Execution status:** The initial home-page smoke tests have passed in GitHub Actions run 17 (2 passed, 0 failed, 0 skipped). The New Bikes listing tests are newly committed and await their first CI validation. See [execution status](docs/EXECUTION-STATUS.md).
+> **Latest verified suite:** 6 tests passed, 0 failed and 0 skipped in GitHub Actions run 23. Automatic screenshot capture has since been added and awaits validation in the next CI run. See [execution status](docs/EXECUTION-STATUS.md).
 
 ## Technology stack
 - Java 21
@@ -71,7 +71,7 @@ Override the site URL or wait timeout:
 mvn clean test -DbaseUrl=https://www.zigwheels.com/ -Dtimeout=20
 ```
 
-TestNG/Surefire reports are generated under `target/surefire-reports/`.
+TestNG/Surefire reports are generated under `target/surefire-reports/`. Test screenshots are written to `target/screenshots/` after every test method. GitHub Actions publishes both folders in the `test-evidence` artifact.
 
 ## VS Code
 1. Install JDK 21 and Maven.
@@ -97,14 +97,14 @@ See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [T
 ## Roadmap
 - [x] Java 21 Maven project and TestNG suite
 - [x] WebDriver factory, configuration and Page Object Model foundation
-- [x] Initial home-page smoke tests (verified by CI)
-- [x] Public site reconnaissance and New Bikes page object/test scenarios
-- [x] Test plan, catalogue and traceability matrix
+- [x] Home page and New Bikes listing smoke checks (6/6 pass in CI run 23)
+- [x] Public site reconnaissance and test documentation
 - [x] GitHub Actions workflow and VS Code settings
-- [ ] Validate New Bikes scenarios in CI
-- [ ] Add comparison landing-page tests after the current suite stabilizes
-- [ ] Add Excel-driven test data, logging and HTML reporting after core suite validation
-- [ ] Capture genuine browser screenshots and publish execution evidence
+- [x] Automatic screenshot capture implementation (awaiting CI evidence)
+- [ ] Validate screenshot artifacts and inspect representative captures
+- [ ] Add bike comparison landing-page tests
+- [ ] Add Excel-driven test data, logging and HTML reporting
+- [ ] Expand coverage to stable search/filter interactions
 
 ## Disclaimer
 Independent learning and portfolio project. Not affiliated with, sponsored by, or endorsed by ZigWheels. Website content and behavior may change.
