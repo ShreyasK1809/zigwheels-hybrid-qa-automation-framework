@@ -1,67 +1,98 @@
 # ZigWheels Hybrid QA Automation Framework
 
-A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), using Selenium WebDriver, TestNG, Maven and the Page Object Model (POM).
+[![Java UI Automation CI](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/workflows/ci.yml)
 
-> **Status:** Repository bootstrap. No test execution or pass status is claimed in this commit. Test scope and evidence will be added after the live workflows are inspected and tests are executed.
+A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-## Stack
+> **Execution status:** Framework structure and initial smoke scenarios are committed. They have not yet been executed in a browser/CI environment, so no PASS result is claimed. See [execution status](docs/EXECUTION-STATUS.md).
 
-- Java 21, Selenium WebDriver, TestNG, Maven
-- Page Object Model with reusable driver, wait and configuration utilities
-- Planned extensions: Apache POI (test data), Extent Reports, Log4j2 and GitHub Actions
+## Technology stack
+- Java 21
+- Selenium WebDriver 4
+- TestNG
+- Maven
+- Page Object Model
+- GitHub Actions
+- VS Code Java extension recommendations
 
-## Scope
-
-The suite will cover only workflows verified as publicly accessible on the live site, such as navigation, vehicle listings, search and filters where available. Page objects will contain UI interactions; TestNG classes will contain scenarios and assertions. Test data, reports and evidence will be kept separate from test logic.
-
-## Responsible testing
-
-This project is for low-volume functional UI testing. It will not bypass CAPTCHA, authentication, anti-bot controls or rate limits, and will not access private systems or production databases. API, database and performance testing will be added only for explicitly authorized systems and environments. If automation is blocked, the affected scenario will be marked **BLOCKED**, not passed.
-
-## Planned structure
-
+## Project structure
 ```text
 src/
-  main/java/       config, driver, pages, utils
-  test/java/       tests, listeners
+  main/java/com/zigwheels/
+    config/       Framework configuration
+    driver/       Thread-local WebDriver factory
+    pages/        Page objects and reusable page behavior
+  test/java/com/zigwheels/tests/
+    BaseTest.java
+    HomePageSmokeTest.java
+    NavigationSmokeTest.java
+docs/
+  TEST-PLAN.md
+  TEST-CASES.md
+  TRACEABILITY-MATRIX.md
+  EXECUTION-STATUS.md
 test-data/
-test-output/
-docs/              test plan, cases, traceability matrix
-.github/workflows/
+.github/workflows/ci.yml
 .vscode/
 pom.xml
 testng.xml
-README.md
 ```
 
-## Build and execution
+## Prerequisites
+- JDK 21
+- Apache Maven 3.9+
+- Google Chrome or Chromium
+- Internet access for Maven dependency resolution and the public site
 
-A Java 21 JDK and Maven are required. The exact setup and browser-driver instructions will be documented with the executable project configuration. Intended command:
+Selenium Manager attempts to resolve a compatible browser driver automatically. In restricted environments, install a compatible driver and configure it in PATH.
 
+## Run locally
 ```bash
 mvn clean test
 ```
 
-## Result conventions
+Run with a visible browser:
+```bash
+mvn clean test -Dheadless=false
+```
 
+Override the site URL or wait timeout:
+```bash
+mvn clean test -DbaseUrl=https://www.zigwheels.com/ -Dtimeout=20
+```
+
+TestNG/Surefire reports are generated under `target/surefire-reports/`.
+
+## VS Code
+1. Install JDK 21 and Maven.
+2. Open this repository folder in VS Code.
+3. Install the recommended extensions when prompted.
+4. Use Terminal → Run Task → **Maven: clean test**, or run `mvn clean test` in the integrated terminal.
+
+## Test scope and responsible use
+The initial checks are deliberately limited to low-volume, read-only public website smoke tests. Do not bypass CAPTCHA, authentication, anti-bot controls, consent choices or rate limits. Do not run performance tests, access production databases, or probe private APIs without explicit authorization. If the site blocks automation, stop and record the case as BLOCKED.
+
+Only automate features confirmed to exist on the live site. Locators may require maintenance as the site changes.
+
+## Test result definitions
 | Status | Meaning |
 |---|---|
-| PASS | Executed and all assertions passed. |
-| FAIL | Executed and one or more assertions failed. |
-| BLOCKED | Could not proceed due to an environment or external restriction. |
-| NOT TESTED | Not executed. |
+| PASS | Executed and assertions passed |
+| FAIL | Executed and an assertion failed |
+| BLOCKED | An external or environment restriction prevented execution |
+| NOT TESTED | Not executed |
+
+See [Test Plan](docs/TEST-PLAN.md), [Test Cases](docs/TEST-CASES.md) and [Traceability Matrix](docs/TRACEABILITY-MATRIX.md).
 
 ## Roadmap
-
-- [ ] Inspect current public site workflows and define verified scope.
-- [ ] Add Maven configuration and Java 21 setup.
-- [ ] Implement driver factory, configuration and page base.
-- [ ] Add verified page objects and TestNG scenarios.
-- [ ] Add Excel data support, logging and HTML reporting.
-- [ ] Document test plan, test cases, traceability and defects.
-- [ ] Add CI workflow and VS Code setup.
-- [ ] Execute tests and publish genuine reports and screenshots.
+- [x] Java 21 Maven project and TestNG suite
+- [x] WebDriver factory, configuration and initial page objects
+- [x] Initial smoke tests
+- [x] Test plan, catalogue and traceability matrix
+- [x] GitHub Actions workflow and VS Code settings
+- [ ] Execute locally and in CI; attach genuine run evidence
+- [ ] Add stable live-site page objects and further scenarios after reconnaissance
+- [ ] Add Excel-driven data, structured logging and HTML reporting after initial suite validation
 
 ## Disclaimer
-
-Independent learning and portfolio project; not affiliated with or endorsed by ZigWheels. Website behavior may change.
+Independent learning and portfolio project. Not affiliated with, sponsored by, or endorsed by ZigWheels. Website content and behavior may change.
