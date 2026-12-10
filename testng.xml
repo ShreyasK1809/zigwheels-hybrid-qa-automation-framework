@@ -6,6 +6,7 @@
       <class name="com.zigwheels.tests.HomePageSmokeTest"/>
       <class name="com.zigwheels.tests.NavigationSmokeTest"/>
       <class name="com.zigwheels.tests.NewBikesListingTest"/>
+      <class name="com.zigwheels.tests.BikeComparisonPageTest"/>
     </classes>
   </test>
 </suite>
