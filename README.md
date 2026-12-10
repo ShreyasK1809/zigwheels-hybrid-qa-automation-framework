@@ -4,7 +4,7 @@
 
 A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-> **Latest verified suite:** 8 tests passed, 0 failed and 0 skipped in GitHub Actions run 46. The run also generated eight genuine browser screenshots. Minor source cleanup and WebDriver timeout changes committed afterwards are awaiting a fresh CI rerun. See [execution status](docs/EXECUTION-STATUS.md).
+> **Latest verified suite:** 8 tests passed, 0 failed, 0 errors and 0 skipped in GitHub Actions run 50. The run produced eight genuine browser screenshots. The latest duplicate-source cleanup and WebDriver timeout configuration were also validated by that run. See [execution status](docs/EXECUTION-STATUS.md).
 
 ## Technology stack
 - Java 21
@@ -99,13 +99,14 @@ See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [T
 ## Roadmap
 - [x] Java 21 Maven project and TestNG suite
 - [x] WebDriver factory, configuration and Page Object Model foundation
-- [x] Home page, New Bikes and Bike Comparison tests (8/8 pass)
-- [x] Screenshot capture and CI evidence artifacts (8 images verified)
+- [x] Home page, New Bikes and Bike Comparison tests (8/8 pass in CI run 50)
+- [x] Screenshot capture and CI evidence artifacts (8 images verified in run 50)
+- [x] Duplicate-source cleanup and explicit browser timeouts validated in CI
 - [x] Public site reconnaissance and test documentation
 - [x] GitHub Actions workflow and VS Code settings
-- [ ] Confirm post-cleanup WebDriver timeout changes in CI
 - [ ] Add Excel-driven test data, logging and HTML reporting
 - [ ] Expand coverage to stable search/filter interactions
+- [ ] Verify local VS Code execution on the target desktop
 
 ## Disclaimer
 Independent learning and portfolio project. Not affiliated with, sponsored by, or endorsed by ZigWheels. Website content and behavior may change.
