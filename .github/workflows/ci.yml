@@ -21,7 +21,7 @@ jobs:
           cache: maven
       - name: Run Maven tests
         run: mvn --batch-mode --no-transfer-progress clean test
-      - name: Upload TestNG reports and browser screenshots
+      - name: Upload reports, logs and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -29,4 +29,6 @@ jobs:
           path: |
             target/surefire-reports/
             target/screenshots/
+            target/extent-report/
+            target/logs/
           if-no-files-found: warn
