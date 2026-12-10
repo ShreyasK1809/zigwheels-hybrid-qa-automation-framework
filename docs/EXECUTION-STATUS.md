@@ -19,8 +19,11 @@ The archived TestNG report records:
 | ZW-BIKE-003 | Browse-by-budget and displacement sections | PASS |
 | ZW-BIKE-004 | Quick Research, Compare Bikes and EMI Calculator | PASS |
 
-## Screenshot evidence
-Automatic screenshot capture has now been added to BaseTest. The next CI run should publish PNG screenshots alongside the TestNG reports in the test-evidence artifact. This screenshot enhancement has not yet been validated by a completed CI run.
+## Browser screenshots
+Screenshot capture was added to BaseTest and the CI workflow now uploads reports plus PNG files as a test-evidence artifact. The first completed run using this feature must be inspected before screenshot generation is marked PASS.
+
+## New tests pending validation
+Two read-only Bike Comparison checks have been added to the TestNG suite. They remain NOT TESTED until a CI run containing these changes completes and its TestNG report is inspected.
 
 ## Current validation matrix
 | Area | Status | Evidence |
@@ -28,8 +31,9 @@ Automatic screenshot capture has now been added to BaseTest. The next CI run sho
 | Java 21 Maven build | PASS | CI run 23 |
 | Home page smoke scenarios | PASS (2/2) | TestNG report, CI run 23 |
 | New Bikes listing scenarios | PASS (4/4) | TestNG report, CI run 23 |
-| Combined suite | PASS (6/6) | TestNG report, CI run 23 |
-| Screenshot artifact generation | NOT TESTED | Pending next CI run |
+| Combined verified suite | PASS (6/6) | TestNG report, CI run 23 |
+| Screenshot artifact generation | NOT TESTED | Awaiting first completed screenshot-enabled run |
+| Bike Comparison scenarios | NOT TESTED | Awaiting next CI report |
 | Local VS Code execution on user's machine | NOT TESTED | No direct access to local desktop |
 
 Use PASS, FAIL, BLOCKED or NOT TESTED consistently with TEST-PLAN.md. A successful build alone does not prove uninspected scenarios passed.
