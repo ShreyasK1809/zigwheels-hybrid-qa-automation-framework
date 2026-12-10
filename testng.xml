@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="ZigWheels UI Smoke Suite" verbose="1" parallel="false">
-  <test name="Public Website Smoke Tests">
+<suite name="ZigWheels UI Regression Suite" verbose="1" parallel="false">
+  <listeners>
+    <listener class-name="com.zigwheels.reporting.ExtentTestListener"/>
+  </listeners>
+  <test name="Public Website Smoke and Data-Driven Tests">
     <classes>
       <class name="com.zigwheels.tests.HomePageSmokeTest"/>
       <class name="com.zigwheels.tests.NavigationSmokeTest"/>
       <class name="com.zigwheels.tests.NewBikesListingTest"/>
       <class name="com.zigwheels.tests.BikeComparisonPageTest"/>
+      <class name="com.zigwheels.tests.DataDrivenPublicPageTest"/>
     </classes>
   </test>
 </suite>
