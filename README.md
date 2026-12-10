@@ -2,39 +2,49 @@
 
 [![Java UI Automation CI](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/workflows/ci.yml)
 
-A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
+A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/). It combines Selenium WebDriver, TestNG, Maven, Page Object Model, Excel-driven test data, Extent Reports and Log4j2.
 
-> **Latest verified suite:** 8 tests passed, 0 failed, 0 errors and 0 skipped in GitHub Actions run 50. The run produced eight genuine browser screenshots. The latest duplicate-source cleanup and WebDriver timeout configuration were also validated by that run. See [execution status](docs/EXECUTION-STATUS.md).
+> **Latest verified run:** 10 tests passed, 0 failed, 0 errors and 0 skipped in [GitHub Actions run 71](https://github.com/ShreyasK1809/zigwheels-hybrid-qa-automation-framework/actions/runs/48635221035). The evidence artifact contains ten real browser screenshots, TestNG/Surefire reports, an Extent HTML report and Log4j logs.
 
 ## Technology stack
-- Java 21
-- Selenium WebDriver 4.54.0
-- TestNG 7.12.0
-- Maven
-- Page Object Model
-- GitHub Actions
-- VS Code Java extension recommendations
+| Component | Technology |
+|---|---|
+| Language / runtime | Java 21 |
+| UI automation | Selenium WebDriver 4.54.0 |
+| Test runner | TestNG 7.12.0 |
+| Build | Maven |
+| Design | Page Object Model + data-driven testing |
+| Excel data | Apache POI 6.0.0 |
+| HTML reporting | ExtentReports 5.1.2 |
+| Logging | Log4j2 2.26.1 |
+| CI | GitHub Actions |
+| IDE setup | VS Code Java extension recommendations |
+
+## Architecture
+See [Architecture](docs/ARCHITECTURE.md) for the responsibilities and execution flow of the framework layers.
 
 ## Project structure
 ```text
 src/
   main/java/com/zigwheels/
     config/       Framework configuration
-    driver/       Thread-local WebDriver factory
+    driver/       Thread-local WebDriver factory and timeouts
     pages/        Home, New Bikes and Bike Comparison page objects
-  test/java/com/zigwheels/tests/
-    BaseTest.java
-    HomePageSmokeTest.java
-    NavigationSmokeTest.java
-    NewBikesListingTest.java
-    BikeComparisonPageTest.java
+  test/java/com/zigwheels/
+    reporting/    Extent TestNG listener
+    tests/        Test classes and data providers
+    utils/        Apache POI Excel reader
+  test/resources/
+    log4j2.xml
+    testdata/public-pages.xlsx
 docs/
+  ARCHITECTURE.md
   RECONNAISSANCE.md
   TEST-PLAN.md
   TEST-CASES.md
   TRACEABILITY-MATRIX.md
   EXECUTION-STATUS.md
-test-data/
+  EXCEL-TEST-DATA.md
 .github/workflows/ci.yml
 .vscode/
 pom.xml
@@ -43,12 +53,11 @@ testng.xml
 
 ## Current test coverage
 - Home page availability, title and visible body.
-- Presence of at least one labelled navigation link.
-- New Bikes listing page reachability.
-- Popular bikes content and model link presence.
-- Browse-by-budget and browse-by-displacement sections.
+- Visible labelled navigation link.
+- New Bikes listing reachability, popular bikes and browse sections.
 - Quick Research, Compare Bikes and EMI Calculator content.
-- Bike Comparison page reachability and visible selector controls.
+- Bike Comparison page reachability, popular comparison section and bike selectors.
+- Excel-driven page title/content checks for the New Bikes and Bike Comparison pages.
 
 ## Prerequisites
 - JDK 21
@@ -59,6 +68,7 @@ testng.xml
 Selenium Manager attempts to resolve a compatible browser driver automatically. In restricted environments, install a compatible driver and configure it in PATH.
 
 ## Run locally
+Run the full suite:
 ```bash
 mvn clean test
 ```
@@ -68,18 +78,33 @@ Run with a visible browser:
 mvn clean test -Dheadless=false
 ```
 
-Override the site URL or wait timeout:
+Override the base URL or timeout:
 ```bash
 mvn clean test -DbaseUrl=https://www.zigwheels.com/ -Dtimeout=20
 ```
 
-TestNG/Surefire reports are generated under target/surefire-reports/. Test screenshots are written to target/screenshots/ after every test method. GitHub Actions publishes both folders in a test-evidence artifact.
+Use a different Excel workbook (it must contain the `PublicPages` worksheet with the documented columns):
+```bash
+mvn clean test -DtestDataFile=src/test/resources/testdata/public-pages.xlsx
+```
+
+## Generated evidence
+| Output | Location |
+|---|---|
+| Surefire / TestNG reports | `target/surefire-reports/` |
+| Extent HTML report | `target/extent-report/ExtentReport.html` |
+| Selenium screenshots | `target/screenshots/` |
+| Log4j execution log | `target/logs/automation.log` |
+
+GitHub Actions uploads these outputs in the `test-evidence` artifact after each run, including failed runs.
 
 ## VS Code
 1. Install JDK 21 and Maven.
 2. Open this repository folder in VS Code.
 3. Install the recommended extensions when prompted.
-4. Use Terminal → Run Task → Maven: clean test, or run mvn clean test in the integrated terminal.
+4. Use Terminal → Run Task → **Maven: clean test**, or run `mvn clean test` in the integrated terminal.
+
+The repository is prepared for VS Code. Execution on the user's own desktop remains unverified because this chat does not have direct access to that desktop.
 
 ## Test scope and responsible use
 The tests are deliberately limited to low-volume, read-only public website checks. Do not bypass CAPTCHA, authentication, anti-bot controls, consent choices or rate limits. Do not run performance tests, access production databases, or probe private APIs without explicit authorization. If the site blocks automation, stop and record the case as BLOCKED.
@@ -94,18 +119,17 @@ Only automate features confirmed to exist on the live site. Locators may require
 | BLOCKED | An external or environment restriction prevented execution |
 | NOT TESTED | Not executed |
 
-See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [Test Cases](docs/TEST-CASES.md) and [Traceability Matrix](docs/TRACEABILITY-MATRIX.md).
+See [Test Plan](docs/TEST-PLAN.md), [Test Cases](docs/TEST-CASES.md), [Traceability Matrix](docs/TRACEABILITY-MATRIX.md) and [Execution Status](docs/EXECUTION-STATUS.md).
 
 ## Roadmap
-- [x] Java 21 Maven project and TestNG suite
-- [x] WebDriver factory, configuration and Page Object Model foundation
-- [x] Home page, New Bikes and Bike Comparison tests (8/8 pass in CI run 50)
-- [x] Screenshot capture and CI evidence artifacts (8 images verified in run 50)
-- [x] Duplicate-source cleanup and explicit browser timeouts validated in CI
-- [x] Public site reconnaissance and test documentation
-- [x] GitHub Actions workflow and VS Code settings
-- [ ] Add Excel-driven test data, logging and HTML reporting
-- [ ] Expand coverage to stable search/filter interactions
+- [x] Java 21 Maven framework and Page Object Model
+- [x] Eight UI smoke checks across home, New Bikes and Bike Comparison
+- [x] Excel-driven TestNG DataProvider with Apache POI
+- [x] Extent HTML report and Log4j2 logging
+- [x] Ten passing tests and ten browser screenshots in CI run 71
+- [x] GitHub Actions evidence artifact and VS Code task setup
+- [ ] Expand coverage to additional stable search/filter workflows
+- [ ] Add more negative, boundary and accessibility checks where publicly testable
 - [ ] Verify local VS Code execution on the target desktop
 
 ## Disclaimer
