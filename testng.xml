@@ -5,6 +5,7 @@
     <classes>
       <class name="com.zigwheels.tests.HomePageSmokeTest"/>
       <class name="com.zigwheels.tests.NavigationSmokeTest"/>
+      <class name="com.zigwheels.tests.NewBikesListingTest"/>
     </classes>
   </test>
 </suite>
