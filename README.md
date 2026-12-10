@@ -4,12 +4,12 @@
 
 A Java 21 UI automation portfolio project for selected public workflows on [ZigWheels](https://www.zigwheels.com/), built with Selenium WebDriver, TestNG, Maven and Page Object Model (POM).
 
-> **Latest verified suite:** 6 tests passed, 0 failed and 0 skipped in GitHub Actions run 23. Screenshot capture and two Bike Comparison scenarios have since been added and await validation in the next CI run. See [execution status](docs/EXECUTION-STATUS.md).
+> **Verified evidence:** The six-test home/New Bikes suite passed in CI run 23. CI run 28 also passed all six tests and archived six genuine browser screenshots. A later Bike Comparison expansion exposed one brittle assertion against a dynamic model name; that test has been corrected and the full eight-test rerun is pending. See [execution status](docs/EXECUTION-STATUS.md).
 
 ## Technology stack
 - Java 21
-- Selenium WebDriver 4
-- TestNG
+- Selenium WebDriver 4.54.0
+- TestNG 7.12.0
 - Maven
 - Page Object Model
 - GitHub Actions
@@ -48,7 +48,7 @@ testng.xml
 - Popular bikes content and model link presence.
 - Browse-by-budget and browse-by-displacement sections.
 - Quick Research, Compare Bikes and EMI Calculator content.
-- Bike Comparison page reachability and its public comparison examples (new checks awaiting CI validation).
+- Bike Comparison page reachability and visible selector controls.
 
 ## Prerequisites
 - JDK 21
@@ -73,7 +73,7 @@ Override the site URL or wait timeout:
 mvn clean test -DbaseUrl=https://www.zigwheels.com/ -Dtimeout=20
 ```
 
-TestNG/Surefire reports are generated under target/surefire-reports/. Test screenshots are written to target/screenshots/ after every test method. GitHub Actions publishes both folders in the test-evidence artifact.
+TestNG/Surefire reports are generated under target/surefire-reports/. Test screenshots are written to target/screenshots/ after every test method. GitHub Actions publishes both folders in a test-evidence artifact.
 
 ## VS Code
 1. Install JDK 21 and Maven.
@@ -91,6 +91,7 @@ Only automate features confirmed to exist on the live site. Locators may require
 |---|---|
 | PASS | Executed and assertions passed |
 | FAIL | Executed and an assertion failed |
+| FIXED; awaiting rerun | Code was changed after a recorded failure; not yet validated |
 | BLOCKED | An external or environment restriction prevented execution |
 | NOT TESTED | Not executed |
 
@@ -99,12 +100,11 @@ See [Reconnaissance](docs/RECONNAISSANCE.md), [Test Plan](docs/TEST-PLAN.md), [T
 ## Roadmap
 - [x] Java 21 Maven project and TestNG suite
 - [x] WebDriver factory, configuration and Page Object Model foundation
-- [x] Home page and New Bikes listing smoke checks (6/6 pass in CI run 23)
+- [x] Home page and New Bikes listing smoke checks (6/6 pass)
+- [x] Screenshot capture and CI evidence artifacts (6 images verified)
 - [x] Public site reconnaissance and test documentation
-- [x] GitHub Actions workflow and VS Code settings
-- [x] Automatic screenshot capture implementation (awaiting CI evidence)
-- [ ] Validate screenshot artifacts and inspect representative captures
-- [ ] Validate Bike Comparison scenarios in CI
+- [x] Bike Comparison page object and tests added
+- [ ] Verify corrected eight-test suite in CI
 - [ ] Add Excel-driven test data, logging and HTML reporting
 - [ ] Expand coverage to stable search/filter interactions
 
