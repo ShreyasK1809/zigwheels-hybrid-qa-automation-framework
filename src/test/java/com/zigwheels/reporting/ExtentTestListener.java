@@ -36,7 +36,7 @@ public class ExtentTestListener implements ITestListener {
                 extent.attachReporter(spark);
                 extent.setSystemInfo("Language", "Java 21");
                 extent.setSystemInfo("Automation", "Selenium WebDriver + TestNG");
-                extent.setSystemInfo("Build", System.getProperty("os.name"));
+                extent.setSystemInfo("Build OS", System.getProperty("os.name"));
             } catch (Exception exception) {
                 throw new IllegalStateException("Unable to initialize Extent Reports", exception);
             }
@@ -78,14 +78,17 @@ public class ExtentTestListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        ExtentTest extentTest = test(result);
-        extentTest.fail(result.getThrowable());
+        test(result).fail(result.getThrowable());
         LOGGER.error("FAIL: {}", testKey(result), result.getThrowable());
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
-        test(result).skip(result.getThrowable());
+        if (result.getThrowable() == null) {
+            test(result).skip("Skipped by TestNG");
+        } else {
+            test(result).skip(result.getThrowable());
+        }
         LOGGER.warn("SKIP: {}", testKey(result));
     }
 
@@ -106,10 +109,11 @@ public class ExtentTestListener implements ITestListener {
                 case ITestResult.SKIP -> "skipped";
                 default -> "unknown";
             };
-            Path screenshot = screenshotPath(result, status);
+            Path screenshot = screenshotFile(result, status);
             if (Files.isRegularFile(screenshot)) {
                 try {
-                    test(result).addScreenCaptureFromPath(screenshot.toString());
+                    String reportRelativePath = "../screenshots/" + screenshot.getFileName();
+                    test(result).addScreenCaptureFromPath(reportRelativePath);
                 } catch (Exception exception) {
                     LOGGER.warn("Could not attach screenshot {}", screenshot, exception);
                 }
@@ -117,7 +121,7 @@ public class ExtentTestListener implements ITestListener {
         }
     }
 
-    private Path screenshotPath(ITestResult result, String status) {
+    private Path screenshotFile(ITestResult result, String status) {
         String methodName = result.getMethod().getMethodName()
                 .replaceAll("[^a-zA-Z0-9._-]", "_");
         String testId = result.getParameters().length > 0
