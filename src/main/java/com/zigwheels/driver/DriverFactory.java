@@ -2,9 +2,11 @@ package com.zigwheels.driver;
 
 import com.zigwheels.config.FrameworkConfig;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ThreadGuard;
+
+import java.time.Duration;
 
 public final class DriverFactory {
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
@@ -17,9 +19,15 @@ public final class DriverFactory {
             options.addArguments("--headless=new");
         }
         options.addArguments("--window-size=1440,1000", "--disable-notifications");
-        WebDriver driver = ThreadGuard.protect(new ChromeDriver(options));
-        DRIVER.set(driver);
-        return driver;
+
+        WebDriver rawDriver = new ChromeDriver(options);
+        rawDriver.manage().timeouts().implicitlyWait(Duration.ZERO);
+        rawDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(45));
+        rawDriver.manage().timeouts().scriptTimeout(Duration.ofSeconds(30));
+
+        WebDriver guardedDriver = ThreadGuard.protect(rawDriver);
+        DRIVER.set(guardedDriver);
+        return guardedDriver;
     }
 
     public static WebDriver getDriver() {
