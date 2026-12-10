@@ -38,14 +38,19 @@ public abstract class BaseTest {
 
         String methodName = result.getMethod().getMethodName()
                 .replaceAll("[^a-zA-Z0-9._-]", "_");
+        String testId = result.getParameters().length > 0
+                ? String.valueOf(result.getParameters()[0]).replaceAll("[^a-zA-Z0-9._-]", "_")
+                : "";
+        String suffix = testId.isBlank() ? "" : "-" + testId;
         String status = switch (result.getStatus()) {
             case ITestResult.SUCCESS -> "passed";
             case ITestResult.FAILURE -> "failed";
             case ITestResult.SKIP -> "skipped";
             default -> "unknown";
         };
+
         Path screenshotDirectory = Path.of("target", "screenshots");
-        Path screenshotFile = screenshotDirectory.resolve(methodName + "-" + status + ".png");
+        Path screenshotFile = screenshotDirectory.resolve(methodName + suffix + "-" + status + ".png");
 
         try {
             Files.createDirectories(screenshotDirectory);
